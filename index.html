@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengfan Liu · Humanoid Loco-Manipulation &amp; Force-Aware Robotics</title>
+<meta name="description" content="Mengfan Liu is a Ph.D. student at SJTU IRMV Lab working on humanoid loco-manipulation, contact-rich manipulation, and force-aware whole-body control.">
+<meta name="author" content="Mengfan Liu">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Mengfan Liu · Robotics &amp; Humanoid Loco-Manipulation">
+<meta property="og:description" content="Ph.D. student at SJTU IRMV Lab. Whole-body force adaptation for humanoid robots.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2430'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23f7f5f0' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">ML</span>
+      <span class="brand-text">Mengfan&nbsp;Liu</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.5 8.5 0 0 1 9.6 4a8.5 8.5 0 1 0 10.4 10.4Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Ph.D. Student · Robotics · Embodied AI</p>
+        <h1>Mengfan&nbsp;Liu</h1>
+        <p class="lede">
+          I study how <strong>humanoid robots</strong> can use force feedback as a
+          perception signal — learning whole-body policies that stay reliable when
+          contact is uncertain and the world does not cooperate.
+        </p>
+        <p class="affil">
+          IRMV Lab, Shanghai Jiao Tong University
+          <span class="dot" aria-hidden="true">·</span>
+          Shanghai Innovation Institute (SII)
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">
+            Google Scholar
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="arrow"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="btn" href="https://github.com/BillyLiu312" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="#publications">Papers</a>
+        </div>
+      </div>
+
+      <aside class="glance" aria-label="At a glance">
+        <p class="glance-title">At a glance</p>
+        <dl>
+          <div>
+            <dt>Affiliation</dt>
+            <dd>SJTU · IRMV Lab</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Humanoid loco-manipulation</dd>
+          </div>
+          <div>
+            <dt>Method</dt>
+            <dd>RL · residual policies · F/T semantics</dd>
+          </div>
+          <div>
+            <dt>Latest</dt>
+            <dd><a href="https://arxiv.org/abs/2612.03218" target="_blank" rel="noopener">arXiv:2612.03218</a></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="kicker">01 — About</p>
+      <h2>Robots that can feel their way through contact.</h2>
+      <div class="prose about-grid">
+        <div class="about-lead">
+          <p>
+            I am a Ph.D. student at the Institute of Robotics and Machine Vision
+            (<a href="https://github.com/IRMVLab" target="_blank" rel="noopener">IRMV Lab</a>),
+            Shanghai Jiao Tong University, and a researcher at the Shanghai Innovation
+            Institute (SII). My work sits where humanoid
+            <em>loco-manipulation</em>, <em>contact-rich manipulation</em>, and
+            <em>reinforcement learning</em> meet.
+          </p>
+          <ul class="chips" aria-label="Keywords">
+            <li>Humanoid</li><li>Loco-Manipulation</li><li>Contact-Rich Manipulation</li>
+            <li>Force/Torque Perception</li><li>Reinforcement Learning</li><li>Sim-to-Real</li>
+            <li>Whole-Body Control</li><li>VLA</li>
+          </ul>
+        </div>
+        <div class="about-body">
+        <p>
+          My current line of work, <strong>SomaForce</strong>, asks a simple question:
+          what if a humanoid did not treat contact force as merely a safety threshold,
+          but as an observation? We supervise explicit direction and magnitude
+          semantics from bilateral wrist force/torque histories and use them to
+          condition a shared residual policy on top of frozen task controllers —
+          so one policy can adapt across doors, boxes and suitcases, and transfer
+          zero-shot to contact-rich tasks it never trained on.
+        </p>
+        <p>
+          Before that I worked on legged and wheel-legged loco-manipulation, sim-to-real
+          deployment on Unitree platforms, and differentiable VLA–whole-body
+          co-training. I care about systems that actually run on hardware, not only
+          in the plots.
+        </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="wrap">
+      <p class="kicker">02 — Research</p>
+      <h2>What I work on</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Force-aware whole-body control</h3>
+          <p>Using bilateral F/T as an embodied perception signal, not a tripwire: cross-semantic force representations that condition arm, waist and leg residuals.</p>
+        </article>
+        <article class="card">
+          <h3>Humanoid loco-manipulation</h3>
+          <p>Large-range manipulation that needs the base and legs, not just the end-effector — climbing, pushing, carrying, opening.</p>
+        </article>
+        <article class="card">
+          <h3>Residual learning on frozen controllers</h3>
+          <p>Keeping strong nominal policies intact while learning small, shared corrections that generalize across tasks and sim-to-real gaps.</p>
+        </article>
+        <article class="card">
+          <h3>Contact-rich manipulation</h3>
+          <p>Articulated objects and compliance under uncertain constraints: doors, boxes, transport — where contact geometry decides success.</p>
+        </article>
+        <article class="card">
+          <h3>RL for legged robots</h3>
+          <p>Isaac Gym / Isaac Lab training pipelines, sim-to-sim validation in MuJoCo, and deployment on Unitree Go2, H1 and G1.</p>
+        </article>
+        <article class="card">
+          <h3>VLA &amp; world models</h3>
+          <p>Differentiable co-training of vision-language-action heads with whole-body controllers and learned world models.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications">
+    <div class="wrap">
+      <p class="kicker">03 — Publications</p>
+      <h2>Selected work</h2>
+
+      <article class="pub">
+        <div class="pub-year">2026</div>
+        <div class="pub-body">
+          <h3>
+            <a href="https://arxiv.org/abs/2612.03218" target="_blank" rel="noopener">
+              Learning Cross-Semantic Force Residuals for Whole-Body Humanoid Manipulation
+            </a>
+          </h3>
+          <p class="pub-authors">
+            <strong>Mengfan Liu</strong>, Dianyu Yin, Bi-Ke Zhu, Sichen Wu, Qian Sun,
+            Weikai Qin, Hesheng Wang
+          </p>
+          <p class="pub-venue">
+            <span class="tag">arXiv preprint</span>
+            <span class="mono">arXiv:2612.03218</span>
+          </p>
+          <p class="pub-abstract">
+            Effective use of force feedback is essential for reliable humanoid
+            manipulation under uncertain interaction conditions. Existing methods
+            often use raw force inputs or focus on force constraints, but rarely
+            extract task-agnostic, explicitly supervised force semantics. We propose
+            <strong>SomaForce-Cross</strong>, a shared force-adaptation framework that
+            augments frozen controllers with residual action corrections: explicitly
+            supervised direction and magnitude distributions from bilateral wrist
+            force/torque histories are fused via an outer product, then combined with
+            action histories to produce corrections across arms, waist and legs.
+          </p>
+          <ul class="pub-links">
+            <li><a href="https://arxiv.org/abs/2612.03218" target="_blank" rel="noopener">arXiv</a></li>
+            <li><a href="https://github.com/BillyLiu312/somaforce" target="_blank" rel="noopener">Code</a></li>
+            <li><a href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+          </ul>
+          <details class="bibtex">
+            <summary>BibTeX</summary>
+            <pre><code>@article{liu2026somaforce,
+  title   = {Learning Cross-Semantic Force Residuals for
+             Whole-Body Humanoid Manipulation},
+  author  = {Liu, Mengfan and Yin, Dianyu and Zhu, Bi-Ke and
+             Wu, Sichen and Sun, Qian and Qin, Weikai and
+             Wang, Hesheng},
+  journal = {arXiv preprint arXiv:2612.03218},
+  year    = {2026}
+}</code></pre>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <p class="kicker">04 — Projects</p>
+      <h2>Things I build</h2>
+      <p class="section-lead">
+        Open-source research code, deployment stacks, and the occasional
+        side project. Everything lives on
+        <a href="https://github.com/BillyLiu312" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+
+      <div class="cards projects">
+        <a class="card project" href="https://github.com/BillyLiu312/somaforce" target="_blank" rel="noopener">
+          <h3>SomaForce <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Research code and manuscripts for whole-body force adaptation on humanoids — from articulated-object manipulation to cross-semantic force residuals.</p>
+          <p class="meta"><span class="lang" data-lang="tex">TeX</span><span>Paper + code</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/somaforce-deploy" target="_blank" rel="noopener">
+          <h3>somaforce-deploy <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Deployment runtime for Unitree G1: HDMI / Sonic nominal policies plus a shared force-adaptation residual, with MuJoCo sim2sim and hardware entry points.</p>
+          <p class="meta"><span class="lang" data-lang="py">Python</span><span>Sim-to-real</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/somaforce-cross" target="_blank" rel="noopener">
+          <h3>SomaForce-Cross <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Standalone engineering baseline for cross-semantic force distillation: module contracts, pipeline scaffold and implementation milestones.</p>
+          <p class="meta"><span class="lang" data-lang="md">Docs</span><span>Baseline</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/comimic" target="_blank" rel="noopener">
+          <h3>comimic <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Differentiable VLA–whole-body co-training: a GR00T N1.7 flow-matching action head wired through SuperMimic WBC and a differentiable world model.</p>
+          <p class="meta"><span class="lang" data-lang="py">Python</span><span>VLA · WBC</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/TitaLocoManipulation" target="_blank" rel="noopener">
+          <h3>TitaLocoManipulation <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Wheel-legged loco-manipulation RL codebase built on legged_gym / Isaac Gym, covering airbot, Go2+ARX, B2W+Z1 and other platform combinations.</p>
+          <p class="meta"><span class="lang" data-lang="py">Python</span><span>★ 6</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/contact_manipulation_rl" target="_blank" rel="noopener">
+          <h3>contact_manipulation_rl <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>Contact-rich manipulation with reinforcement learning on Unitree Go2 / H1 / G1, from Isaac Gym training through sim2sim to sim2real.</p>
+          <p class="meta"><span class="lang" data-lang="py">Python</span><span>★ 4</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/irmv_humanoid_v3_partymimic" target="_blank" rel="noopener">
+          <h3>humanoid v3 · PartyMimic <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>25-DOF humanoid PartyMimic controller: training sources and frozen deployment metadata for the IRMV humanoid platform.</p>
+          <p class="meta"><span class="lang" data-lang="py">Python</span><span>Humanoid</span></p>
+        </a>
+
+        <a class="card project" href="https://github.com/BillyLiu312/cs-match-desk" target="_blank" rel="noopener">
+          <h3>cs-match-desk <span class="ext" aria-hidden="true">↗</span></h3>
+          <p>A native macOS menu-bar app for Counter-Strike 2 schedules, live scores and results. Because robots deserve a break too.</p>
+          <p class="meta"><span class="lang" data-lang="swift">Swift</span><span>★ 2</span></p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <p class="kicker">05 — Contact</p>
+      <h2>Let's talk about robots.</h2>
+      <p class="section-lead">
+        Happy to discuss humanoid manipulation, force-aware control, or
+        collaboration. The fastest way to reach me is GitHub or email.
+      </p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://github.com/BillyLiu312" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: 换成你的邮箱后启用
+        <a class="btn" href="mailto:you@example.com">Email</a>
+        -->
+      </div>
+      <p class="location">Shanghai, China</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Mengfan Liu</p>
+    <p>Built with plain HTML &amp; CSS · Hosted on GitHub Pages</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') {
+    root.setAttribute('data-theme', saved);
+  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    root.setAttribute('data-theme', 'dark');
+  }
+
+  var btn = document.getElementById('theme-toggle');
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
