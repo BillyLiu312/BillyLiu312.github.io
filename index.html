@@ -287,11 +287,11 @@
         collaboration. The fastest way to reach me is email or GitHub.
       </p>
       <div class="contact-links">
-        <a class="btn btn-primary" id="email-link" href="#contact" data-mail="bWVuZ2Zhbl9saXVAc2p0dS5lZHUuY24=">Email</a>
+        <a class="btn btn-primary" href="mailto:mengfan_liu@sjtu.edu.cn">Email</a>
         <a class="btn" href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a class="btn" href="https://github.com/BillyLiu312" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="email-line">mengfan_liu [at] sjtu.edu.cn</p>
+      <p class="email-line">mengfan_liu@sjtu.edu.cn</p>
       <p class="location">Shanghai, China</p>
     </div>
   </section>
@@ -321,11 +321,6 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
-
-  var mail = document.getElementById('email-link');
-  if (mail && mail.dataset.mail) {
-    try { mail.href = 'mailto:' + atob(mail.dataset.mail); } catch (e) {}
-  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
