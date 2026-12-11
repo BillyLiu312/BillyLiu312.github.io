@@ -7,6 +7,20 @@
 <meta name="description" content="Mengfan Liu is a Ph.D. student at SJTU IRMV Lab working on humanoid loco-manipulation, contact-rich manipulation, and force-aware whole-body control.">
 <meta name="author" content="Mengfan Liu">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7">
+<script>
+/* Set the theme before first paint: saved choice, else the OS preference. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'dark' ? '#0e1116' : '#fbfaf7');
+})();
+</script>
 <meta property="og:title" content="Mengfan Liu · Robotics &amp; Humanoid Loco-Manipulation">
 <meta property="og:description" content="Ph.D. student at SJTU IRMV Lab. Whole-body force adaptation for humanoid robots.">
 <meta property="og:type" content="profile">
@@ -323,20 +337,32 @@
 <script>
 (function () {
   var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
-  if (saved === 'light' || saved === 'dark') {
-    root.setAttribute('data-theme', saved);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    root.setAttribute('data-theme', 'dark');
+  var meta = document.querySelector('meta[name="theme-color"]');
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1116' : '#fbfaf7');
   }
 
   var btn = document.getElementById('theme-toggle');
   btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
+    apply(next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
+
+  /* Keep following the OS until the visitor picks a theme by hand. */
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (saved === 'light' || saved === 'dark') return;
+      apply(e.matches ? 'dark' : 'light');
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
