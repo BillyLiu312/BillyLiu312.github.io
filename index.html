@@ -22,13 +22,15 @@
       <span class="brand-mark">ML</span>
       <span class="brand-text">Mengfan&nbsp;Liu</span>
     </a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <nav class="nav-menu" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.5 8.5 0 0 1 9.6 4a8.5 8.5 0 1 0 10.4 10.4Z"/></svg>
@@ -86,10 +88,10 @@
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <p class="kicker">01 — About</p>
-      <h2>Robots that can feel their way through contact.</h2>
+      <h2 id="about-title">Robots that can feel their way through contact.</h2>
       <div class="prose about-grid">
         <div class="about-lead">
           <p>
@@ -127,10 +129,10 @@
     </div>
   </section>
 
-  <section class="section" id="research">
+  <section class="section" id="research" aria-labelledby="research-title">
     <div class="wrap">
       <p class="kicker">02 — Research</p>
-      <h2>What I work on</h2>
+      <h2 id="research-title">What I work on</h2>
       <div class="cards">
         <article class="card">
           <h3>Force-aware whole-body control</h3>
@@ -160,10 +162,10 @@
     </div>
   </section>
 
-  <section class="section" id="publications">
+  <section class="section" id="publications" aria-labelledby="publications-title">
     <div class="wrap">
       <p class="kicker">03 — Publications</p>
-      <h2>Selected work</h2>
+      <h2 id="publications-title">Selected work</h2>
 
       <article class="pub">
         <div class="pub-year">2026</div>
@@ -214,10 +216,10 @@
     </div>
   </section>
 
-  <section class="section" id="projects">
+  <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <p class="kicker">04 — Projects</p>
-      <h2>Things I build</h2>
+      <h2 id="projects-title">Things I build</h2>
       <p class="section-lead">
         Open-source research code, deployment stacks, and the occasional
         side project. Everything lives on
@@ -276,21 +278,20 @@
     </div>
   </section>
 
-  <section class="section" id="contact">
+  <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact">
       <p class="kicker">05 — Contact</p>
-      <h2>Let's talk about robots.</h2>
+      <h2 id="contact-title">Let's talk about robots.</h2>
       <p class="section-lead">
         Happy to discuss humanoid manipulation, force-aware control, or
-        collaboration. The fastest way to reach me is GitHub or email.
+        collaboration. The fastest way to reach me is email or GitHub.
       </p>
       <div class="contact-links">
-        <a class="btn btn-primary" href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn btn-primary" id="email-link" href="#contact" data-mail="bWVuZ2Zhbl9saXVAc2p0dS5lZHUuY24=">Email</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=8YawwD0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
         <a class="btn" href="https://github.com/BillyLiu312" target="_blank" rel="noopener">GitHub</a>
-        <!-- TODO: 换成你的邮箱后启用
-        <a class="btn" href="mailto:you@example.com">Email</a>
-        -->
       </div>
+      <p class="email-line">mengfan_liu [at] sjtu.edu.cn</p>
       <p class="location">Shanghai, China</p>
     </div>
   </section>
@@ -320,6 +321,11 @@
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
   });
+
+  var mail = document.getElementById('email-link');
+  if (mail && mail.dataset.mail) {
+    try { mail.href = 'mailto:' + atob(mail.dataset.mail); } catch (e) {}
+  }
 
   document.getElementById('year').textContent = new Date().getFullYear();
 })();

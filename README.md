@@ -44,6 +44,8 @@ Pushing to `main` is enough — GitHub Pages serves the repo root directly
 
 ## TODO
 
-- [ ] Add an email address in the `#contact` section (there is a commented-out button).
+- [x] Email in `#contact` — shown as `mengfan_liu [at] sjtu.edu.cn`; the `mailto:` href
+      is assembled by the inline script from the base64 `data-mail` attribute, so no
+      plaintext address ships in the HTML.
 - [ ] Add a profile photo or figure if you want one.
 - [ ] Keep the publications list in sync with Google Scholar.
