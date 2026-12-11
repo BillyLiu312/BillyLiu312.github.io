@@ -9,13 +9,10 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf7">
 <script>
-/* Set the theme before first paint: saved choice, else the OS preference. */
+/* Theme always follows the OS; a manual toggle only lasts until reload. */
 (function () {
-  var t = null;
-  try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') {
-    t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  }
+  try { localStorage.removeItem('theme'); } catch (e) {}
+  var t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', t);
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', t === 'dark' ? '#0e1116' : '#fbfaf7');
@@ -344,20 +341,20 @@
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e1116' : '#fbfaf7');
   }
 
+  var manual = false;
+
   var btn = document.getElementById('theme-toggle');
   btn.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     apply(next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    manual = true; /* not persisted: a reload goes back to the OS theme */
   });
 
-  /* Keep following the OS until the visitor picks a theme by hand. */
+  /* Follow the OS while the visitor has not overridden it on this page. */
   if (window.matchMedia) {
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     var onChange = function (e) {
-      var saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (saved === 'light' || saved === 'dark') return;
+      if (manual) return;
       apply(e.matches ? 'dark' : 'light');
     };
     if (mq.addEventListener) mq.addEventListener('change', onChange);
